@@ -15,6 +15,7 @@ Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineering 
 
 The site is plain HTML, CSS, and JavaScript with no framework or build step, hosted on GitHub Pages.
 
+- **Dark glass theme with a light mode switch:** glowing green background, drifting particles, a welcome screen, a scroll progress bar, sections that fade in as you scroll, and numbers that count up
 - **Single-page layout** with a sticky menu that highlights the section you are reading as you scroll
 - **Rotor menu:** a floating, draggable dial for jumping between sections; it remembers where you left it
 - **Project pop-ups** written from scratch as accessible dialogs (`role="dialog"`, focus handling, Escape to close) with tabs inside
@@ -30,9 +31,11 @@ The site is plain HTML, CSS, and JavaScript with no framework or build step, hos
 .
 ├── index.html            Page content
 ├── css/
-│   └── style.css         All styles
+│   ├── style.css         Layout and component styles
+│   └── theme.css         Dark and light color themes, glow and animation styles
 ├── js/
-│   └── main.js           Menu, scrolling, dialogs, video, code viewer, resume links
+│   ├── main.js           Menu, scrolling, dialogs, video, code viewer, resume links
+│   └── effects.js        Welcome screen, theme switch, background, scroll effects
 ├── assets/
 │   ├── img/              Photos, diagrams, graphs, favicon, link preview image
 │   ├── video/            Project videos (MP4 and WebM)
