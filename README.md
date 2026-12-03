@@ -1,6 +1,6 @@
 # tranthanhphuhoang.us.com
 
-Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineer at Iron Range Engineering (Minnesota State University, Mankato). The site shows my projects, experience, leadership, and resume.
+Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineering student at Iron Range Engineering (Minnesota State University, Mankato). The site shows my projects, experience, leadership, and resume.
 
 **Live site:** https://tranthanhphuhoang.us.com
 
