@@ -1,12 +1,12 @@
 # tranthanhphuhoang.us.com
 
-Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineering student at Iron Range Engineering (Minnesota State University, Mankato). The site shows my projects, experience, leadership, and resume.
+Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineer at Iron Range Engineering (Minnesota State University, Mankato). The site shows my projects, experience, leadership, and resume.
 
 **Live site:** https://tranthanhphuhoang.us.com
 
 ## What is on the site
 
-- **Projects** with full write-ups that open in pop-up panels: the Singing Stepper Motor, a truss bridge load test, a client temperature study for Lamppa Manufacturing, Arduino breadboard circuits, a value stream map, and a personal finance dashboard
+- **Projects** with full write-ups that open in pop-up panels: the Singing Stepper Motor, a truss bridge load test, a repeatable sauna heat-up test with a Python analysis for Lamppa Manufacturing, Arduino breadboard circuits, a value stream map, and a personal finance dashboard
 - An interactive coil explorer that steps through a stepper motor's wave, full step, and half step drive modes
 - The full Arduino code for the Singing Stepper Motor, with syntax highlighting and a copy button
 - Experience, leadership, skills, and a downloadable resume
