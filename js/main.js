@@ -179,7 +179,6 @@
     bridge:'bridge', 'truss-bridge':'bridge', truss:'bridge',
     sauna:'sauna', lamppa:'sauna',
     arduino:'arduino', circuits:'arduino',
-    vsm:'vsm', 'value-stream-map':'vsm', 'value-stream':'vsm',
     dash:'dash', dashboard:'dash', finance:'dash', 'finance-dashboard':'dash'
   };
   function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(_){} }

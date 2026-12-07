@@ -6,7 +6,7 @@ Personal portfolio of **Tran Thanh Phu Hoang (Phu)**, an electrical engineering 
 
 ## What is on the site
 
-- **Projects** with full write-ups that open in pop-up panels: the Singing Stepper Motor, an AC detector tested stage by stage on a 4-channel oscilloscope, a truss bridge load test, a repeatable sauna heat-up test with a Python analysis for Lamppa Manufacturing, Arduino breadboard circuits, a value stream map, and a personal finance dashboard
+- **Projects** with full write-ups that open in pop-up panels: the Singing Stepper Motor, an AC detector tested stage by stage on a 4-channel oscilloscope, a truss bridge load test, a repeatable sauna heat-up test with a Python analysis for Lamppa Manufacturing, Arduino breadboard circuits, and a personal finance dashboard
 - An interactive coil explorer that steps through a stepper motor's wave, full step, and half step drive modes
 - The full Arduino code for the Singing Stepper Motor and the AC detector, with syntax highlighting and a copy button
 - Experience, leadership, skills, and a downloadable resume
@@ -21,7 +21,7 @@ The site is plain HTML, CSS, and JavaScript with no framework or build step, hos
 - **Project pop-ups** written from scratch as accessible dialogs (`role="dialog"`, focus handling, Escape to close) with tabs inside
 - **Responsive design** from phone to desktop using CSS grid, `clamp()` type sizes, and media queries
 - **Light and fast:** the page itself is about 60 KB; photos and videos load lazily from `assets/`
-- **Direct project links:** `tranthanhphuhoang.us.com/stepper` (also `/ac-detector`, `/bridge`, `/sauna`, `/arduino`, `/vsm`, `/dashboard`) opens that project's pop-up right away, and each link shows its own preview card when shared
+- **Direct project links:** `tranthanhphuhoang.us.com/stepper` (also `/ac-detector`, `/bridge`, `/sauna`, `/arduino`, `/dashboard`) opens that project's pop-up right away, and each link shows its own preview card when shared
 - **Code highlighting** with [Prism.js](https://prismjs.com/)
 - **Link previews** with Open Graph tags, so shared links show a card with my photo
 
@@ -43,7 +43,7 @@ The site is plain HTML, CSS, and JavaScript with no framework or build step, hos
 ├── code/
 │   ├── singing_stepper.ino   Arduino code for the Singing Stepper Motor
 │   └── ac_detector.ino       Arduino test signal code for the AC detector
-├── stepper/, ac-detector/, bridge/, sauna/, arduino/, vsm/, dashboard/
+├── stepper/, ac-detector/, bridge/, sauna/, arduino/, dashboard/
 │                         Short links to each project, each with its own link preview
 ├── 404.html              Sends mistyped links to the right part of the page
 └── CNAME                 Custom domain for GitHub Pages
