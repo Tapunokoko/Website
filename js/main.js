@@ -3,7 +3,7 @@
   Page behavior: section tracking, menu, project popups, video, code viewer, resume links
 */
 (function(){
-  try{ if(window.Prism) Prism.highlightElement(document.getElementById('codeText')); }catch(e){}
+  try{ if(window.Prism){ Prism.highlightElement(document.getElementById('codeText')); Prism.highlightElement(document.getElementById('acCode')); } }catch(e){}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function copyText(btn,text,node){
@@ -16,6 +16,12 @@
   document.getElementById('copyCode').addEventListener('click',function(){copyText(this,code.textContent,code)});
   var cs=document.getElementById('codeScroll');
   document.getElementById('expandCode').addEventListener('click',function(){ var o=cs.classList.toggle('open'); this.textContent=o?'Collapse':'Show all'; });
+  /* AC detector code box */
+  var acCode=document.getElementById('acCode'), acScroll=document.getElementById('acScroll');
+  if(acCode){
+    document.getElementById('acCopy').addEventListener('click',function(){copyText(this,acCode.textContent,acCode)});
+    document.getElementById('acExpand').addEventListener('click',function(){ var o=acScroll.classList.toggle('open'); this.textContent=o?'Collapse':'Show all'; });
+  }
 
   /* coil table explorer */
   var COILS=[[1,0,0,0],[1,1,0,0],[0,1,0,0],[0,1,1,0],[0,0,1,0],[0,0,1,1],[0,0,0,1],[1,0,0,1]];
@@ -169,6 +175,7 @@
   /* ===== direct links to a project: tranthanhphuhoang.us.com/#stepper (or /stepper) opens that project ===== */
   var PROJECT_LINKS={
     stepper:'stepper', 'singing-stepper':'stepper', singingstepper:'stepper',
+    acdet:'acdet', 'ac-detector':'acdet', acdetector:'acdet', oscilloscope:'acdet',
     bridge:'bridge', 'truss-bridge':'bridge', truss:'bridge',
     sauna:'sauna', lamppa:'sauna',
     arduino:'arduino', circuits:'arduino',

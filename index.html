@@ -130,6 +130,11 @@
           <img src="assets/img/stepper-build.jpg" alt="Arduino, breadboard, driver board and stepper motor on a desk" loading="lazy">
           <div class="txt"><span class="tag">Engr 346 · Report</span><h3>Singing Stepper Motor</h3><p>Built and tested a stepper motor with Arduino, found the stall limit of 3 drive modes, and raised top speed by up to 57% with a speed ramp.</p></div>
         </button>
+        <button class="poster" type="button" data-open="acdet">
+          <span class="kpi">4-channel scope test</span>
+          <img src="assets/img/acdet-card.jpg" alt="Breadboard AC detector with oscilloscope probes clipped on and a red LED lit" loading="lazy">
+          <div class="txt"><span class="tag">ENGR 341 · Report</span><h3>AC Detector</h3><p>Built a circuit that lights an LED only when AC is present, using a diode peak detector, an op-amp comparator, and a transistor switch, and tested every stage on a 4-channel oscilloscope.</p></div>
+        </button>
         <button class="poster" type="button" data-open="bridge">
           <span class="kpi">Within 4% of prediction</span>
           <img src="assets/img/bridge-team.jpg" alt="Phu and two teammates holding the finished wooden truss bridge" loading="lazy">
@@ -195,9 +200,9 @@
     <div class="wrap se">
       <div>
         <h2 class="sec-title">Skills</h2>
-        <div class="skillgroup"><h3>Electrical</h3><div class="chips"><span class="chip g">Circuit analysis</span><span class="chip g">Breadboard circuits</span><span class="chip g">Multimeter measurements</span><span class="chip g">Oscilloscope and waveform generator</span><span class="chip g">Stepper motors and drivers</span><span class="chip">Induction motors and VFDs (coursework)</span></div></div>
+        <div class="skillgroup"><h3>Electrical</h3><div class="chips"><span class="chip g">Circuit analysis</span><span class="chip g">Breadboard circuits</span><span class="chip g">Multimeter measurements</span><span class="chip g">Oscilloscope (4-channel, 10X probes)</span><span class="chip g">Diode, op-amp, and BJT circuits</span><span class="chip g">Stepper motors and drivers</span><span class="chip">Induction motors and VFDs (coursework)</span></div></div>
         <div class="skillgroup"><h3>Software</h3><div class="chips"><span class="chip">Excel</span><span class="chip">Python (pandas, SciPy, Matplotlib)</span><span class="chip">Arduino C/C++</span><span class="chip">LTspice</span><span class="chip">SolidWorks</span><span class="chip">Power BI</span><span class="chip">SAP</span></div></div>
-        <div class="skillgroup"><h3>Testing</h3><div class="chips"><span class="chip">Stall and speed limit testing</span><span class="chip">Temperature data logging with thermocouples</span><span class="chip">t-tests and linear regression</span><span class="chip">Load testing to failure</span></div></div>
+        <div class="skillgroup"><h3>Testing</h3><div class="chips"><span class="chip">Oscilloscope waveform measurements</span><span class="chip">Stall and speed limit testing</span><span class="chip">Temperature data logging with thermocouples</span><span class="chip">t-tests and linear regression</span><span class="chip">Load testing to failure</span></div></div>
         <div class="skillgroup"><h3>Quality</h3><div class="chips"><span class="chip">Quality auditing</span><span class="chip">Incoming inspection</span><span class="chip">5S</span></div></div>
       </div>
       <div>
@@ -662,6 +667,147 @@ void loop() {
           <p class="ai-note">I wrote this code with help from an AI assistant. Then I tested it on the motor, asked for changes, and made sure I understood how it works, especially playTone() and the coil table. Serial commands: a number plays that rate, w f h switch modes, r toggles the ramp, t runs the 10 note test, p plays the Alphabet song.</p>
         </div>
               </div>
+      </article>
+    </div>
+  </div>
+  <div class="modal" id="m-acdet" role="dialog" aria-modal="true" aria-label="AC Detector" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+      <article class="feature in-modal">
+        <div class="feature-head"><h3>AC Detector</h3><span class="eyebrow">ENGR 341 AC Circuits · Iron Range Engineering · Fall 2026</span></div>
+        <div class="mtabs" role="tablist" aria-label="AC Detector sections">
+          <button type="button" role="tab" class="mtab" aria-selected="true" data-pane="ov">Overview</button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-pane="sc">Oscilloscope</button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-pane="an">Analysis &amp; code</button>
+        </div>
+        <div class="mpane" data-pane="ov">
+        <p class="lede">An LED that turns on when an AC signal is there and turns off when it stops, the same idea as the "signal present" light on an audio amplifier. I designed, analyzed, built, and tested it, and it ties diodes, op-amps, and transistors together in one signal path: an RC coupling network makes a true AC signal, a diode peak detector turns it into DC, an LM358 comparator makes a clean yes or no decision, and a PN2222 transistor switches the LED.</p>
+        <div class="numbers">
+          <div class="num"><b>4<small>ch</small></b><span>oscilloscope channels following the signal through every stage</span></div>
+          <div class="num"><b>0.33<small>V</small></b><span>ripple at 50 Hz, down to under 0.05 V at 1000 Hz</span></div>
+          <div class="num"><b>~80<small>ms</small></b><span>measured discharge to 37%, against 100 ms predicted (τ = RC)</span></div>
+          <div class="num"><b>≤20<small>%</small></b><span>gap between measured values and my hand calculations (3 to 20%)</span></div>
+        </div>
+        <div class="split">
+          <figure>
+            <img src="assets/img/acdet-build.jpg" alt="The AC detector on a breadboard with an LM358, a potentiometer, two 10 µF capacitors, oscilloscope probes clipped on, and the red LED lit" width="900" height="1200" loading="lazy">
+            <figcaption><b>Fig. 1</b>The build with all four scope probes on and the LED lit because AC is present.</figcaption>
+          </figure>
+          <div style="display:grid;gap:26px">
+            <div class="findings">
+              <div class="find"><span class="v">Coupling</span><p>C1 (10 µF) blocks the DC part of the Arduino's 0 to 4.3 V square wave and R1 (1 kΩ) ties it to ground, so the signal swings about ±2 V around 0 V. The cutoff is about 16 Hz, so every test frequency passes.</p></div>
+              <div class="find"><span class="v">Rectifier</span><p>D1 passes only the positive half and charges C2 (10 µF), which holds the peak as a DC level called PK. R2 (10 kΩ) drains C2, so PK falls back to 0 when the AC stops.</p></div>
+              <div class="find"><span class="v">Comparator</span><p>The LM358 compares PK with about 0.9 V from a potentiometer. PK ripples between about 1.2 and 1.5 V but never drops below 0.9 V, so the output stays a flat 3.0 V.</p></div>
+              <div class="find"><span class="v">Switch</span><p>The comparator drives the PN2222 base through 1 kΩ. It needs a current gain of only about 4 against a minimum near 100, so the transistor is fully on and acts as a switch for the LED.</p></div>
+            </div>
+            <div class="chiprow"><span class="chip">Rigol DHO804 oscilloscope</span><span class="chip">10X probes</span><span class="chip">Multimeter</span><span class="chip">Arduino Uno</span><span class="chip">LM358 op-amp</span><span class="chip">PN2222 BJT</span><span class="chip">Diode</span></div>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/img/acdet-schematic.png" alt="Schematic: Arduino D9 square wave into C1 10 µF and R1 1 kΩ to the AC node, diode D1 to node PK with C2 10 µF and R2 10 kΩ to ground, PK to the plus input of an LM358 comparator, a potentiometer set to about 0.9 V on the minus input, and the output through R3 1 kΩ to a PN2222 transistor that switches an LED with R4 220 Ω from +5 V" width="1945" height="962" loading="lazy" style="background:#fff;padding:10px">
+          <figcaption><b>Fig. 2</b>The circuit. It runs on the Arduino's 5 V supply, which measured 4.3 V on USB power.</figcaption>
+        </figure>
+        </div>
+        <div class="mpane" data-pane="sc" hidden>
+          <div class="rep">
+          <div class="rep-block">
+            <span class="eyebrow">Where I learned the oscilloscope</span>
+            <p>This project is where I learned to use an oscilloscope for real. I put one channel on each stage of the circuit, so I could watch a square wave turn into AC, then into DC, then into a clean on signal, and check every step against my hand calculations.</p>
+            <div class="findings">
+              <div class="find"><span class="v">10X</span><p>The switch on the probe and the probe ratio in the channel menu have to match, or every reading is 10 times off. I set both to 10X and clipped every ground lead to the breadboard ground rail.</p></div>
+              <div class="find"><span class="v">4 ch</span><p>CH1 on Arduino D9, CH2 on the AC node, CH3 on PK, and CH4 on the comparator output, all at 5 ms/div, so the whole signal path is on one screen.</p></div>
+              <div class="find"><span class="v">DC / AC</span><p>DC coupling shows the real level, like PK sitting at about 1.85 V. Switching CH3 to AC coupling at 100 mV/div removes that DC level so the small ripple fills the screen.</p></div>
+              <div class="find"><span class="v">Noise</span><p>Spikes from the Arduino and USB added about 0.1 V to the scope's Vpp reading (0.43 V on screen against about 0.33 V of clean ripple), so I turned on the 20 MHz bandwidth limit and averaging.</p></div>
+              <div class="find"><span class="v">Roll</span><p>At slow time bases like 100 ms/div, the DHO804 switches to Roll mode, where triggering and averaging turn off. That is how I caught PK draining away after the AC stopped.</p></div>
+              <div class="find"><span class="v">Vpp</span><p>I used the scope's Vpp measurements and compared them with my predictions, for example 5.70 V measured at the AC node against about 6.3 V predicted.</p></div>
+            </div>
+          </div>
+          <div class="rep-block">
+            <span class="eyebrow">The signal through each stage, 50 Hz</span>
+            <div class="bridge-figs">
+              <figure><img src="assets/img/acdet-ch1-d9.jpg" alt="Oscilloscope screen showing a yellow square wave from 0 to about 4.3 V" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 3</b>CH1, Arduino D9: a 0 to 4.3 V square wave, Vpp 4.29 V.</figcaption></figure>
+              <figure><img src="assets/img/acdet-ch2-ac.jpg" alt="Oscilloscope screen showing a cyan wave centered on 0 V with sloped tops and bottoms" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 4</b>CH2, the AC node: now centered on 0 V, Vpp 5.70 V, with sag from the 10 ms RC time constant.</figcaption></figure>
+              <figure><img src="assets/img/acdet-ch3-pk.jpg" alt="Oscilloscope screen showing a nearly flat purple line at about 1.85 V" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 5</b>CH3, PK: a steady DC level of about 1.85 V with a small ripple.</figcaption></figure>
+              <figure><img src="assets/img/acdet-ch4-comp.jpg" alt="Oscilloscope screen showing a flat blue line at about 3 V" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 6</b>CH4, the LM358 output: a steady HIGH of about 3.0 V because AC is present.</figcaption></figure>
+            </div>
+          </div>
+          <div class="rep-block">
+            <span class="eyebrow">Ripple against frequency, CH3 on AC coupling</span>
+            <div class="bridge-figs">
+              <figure><img src="assets/img/acdet-ripple-50hz.jpg" alt="Oscilloscope screen showing a purple sawtooth ripple" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 7</b>50 Hz at 100 mV/div: a sawtooth ripple of about 0.33 V.</figcaption></figure>
+              <figure><img src="assets/img/acdet-ripple-1khz.jpg" alt="Oscilloscope screen showing a flat, noisy purple line" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 8</b>1000 Hz at 100 mV/div: the ripple is lost in the noise, under 0.05 V.</figcaption></figure>
+            </div>
+          </div>
+          <div class="rep-block">
+            <span class="eyebrow">PK turning on and off, AC 2 s on and 2 s off</span>
+            <div class="bridge-figs">
+              <figure><img src="assets/img/acdet-ac-on.jpg" alt="Oscilloscope screen showing a purple line that jumps from 0 to about 1.5 V" width="750" height="1000" loading="lazy"><figcaption><b>Fig. 9</b>AC turns on: PK charges from 0 to about 1.5 V almost at once through the diode.</figcaption></figure>
+              <figure><img src="assets/img/acdet-ac-off.jpg" alt="Oscilloscope screen showing a purple curve decaying toward 0 V" width="1000" height="750" loading="lazy"><figcaption><b>Fig. 10</b>AC turns off (Roll mode, 100 ms/div): PK drains from about 1.4 V and reaches 37% after about 80 ms.</figcaption></figure>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="mpane" data-pane="an" hidden>
+          <div class="rep">
+          <div class="rep-block">
+            <span class="eyebrow">Hand calculations against the scope</span>
+            <div class="tblwrap"><table class="ptable plain"><thead><tr><th>What</th><th>Predicted</th><th>Measured</th></tr></thead><tbody>
+              <tr><td>AC node Vpp at 50 Hz</td><td>about 6.3 V</td><td>5.70 V</td></tr>
+              <tr><td>PK level at 50 Hz</td><td>about 1.9 V</td><td>about 1.85 V</td></tr>
+              <tr><td>Ripple at 50 Hz, ΔV ≈ I / (f·C2)</td><td>about 0.37 V</td><td>about 0.33 V</td></tr>
+              <tr><td>Ripple at 1000 Hz</td><td>about 0.02 V</td><td>under 0.05 V (in the noise)</td></tr>
+              <tr><td>PK drain to 37%, τ2 = R2·C2</td><td>100 ms</td><td>about 80 ms</td></tr>
+              <tr><td>Comparator HIGH, Vcc − 1.3 V</td><td>about 3.0 V</td><td>about 3.0 V</td></tr>
+            </tbody></table></div>
+            <p class="muted">The ripple came in a little under the prediction because the real PK level and load current were a little lower than I assumed. Other error sources: the USB supply was only 4.3 V, part tolerances, the diode drop changing with current, and reading values off the screen grid.</p>
+          </div>
+          <div class="rep-block">
+            <span class="eyebrow">Where this matters</span>
+            <ul class="apps"><li><b>Signal present lights.</b> Audio amplifiers and power-on indicators use this same chain.</li><li><b>AC coupling.</b> The input capacitor and resistor work the same way as the coupling stage in an amplifier.</li><li><b>Clean decisions.</b> The comparator turns a rippling level into a clean HIGH or LOW, which is what lets the transistor switch reliably.</li></ul>
+          </div>
+          </div>
+          <div class="codebox">
+            <div class="code-head">
+              <span>ac_detector.ino · Arduino · 34 lines</span>
+              <span style="display:flex;gap:6px"><button class="xbtn" type="button" id="acExpand">Show all</button><button class="xbtn" type="button" id="acCopy">Copy code</button><a class="xbtn" href="https://github.com/Tapunokoko/arduino-projects/tree/main/ac_detector" target="_blank" rel="noopener">View on GitHub</a></span>
+            </div>
+            <div class="code-scroll" id="acScroll"><pre class="code"><code class="language-cpp" id="acCode">// AC detector - ENGR 341 DLA
+//
+// Pin D9 makes a 0 to 5 V square wave (the "AC" source) with tone().
+// A0 reads PK (the peak detector output), A1 reads the LM358 comparator output.
+// Open the Serial Plotter at 115200 baud to watch both.
+
+const int FREQ = 100;                      // 50, 100, 1000 (tone() minimum is 31 Hz)
+const bool BLINK = true;                   // true = AC on 2 s, off 2 s
+const unsigned long ON_MS = 2000, OFF_MS = 2000;
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  tone(9, FREQ);                           // AC on
+  watch(ON_MS);
+  if (BLINK) {                             // AC off
+    noTone(9);
+    watch(OFF_MS);
+  }
+}
+
+// Prints PK (A0) and comparator (A1) in volts for 'ms' milliseconds
+void watch(unsigned long ms) {
+  unsigned long t0 = millis();
+  while (millis() - t0 &lt; ms) {
+    Serial.print("PK:");
+    Serial.print(analogRead(A0) * 5.0 / 1023, 2);
+    Serial.print(" comparator:");
+    Serial.println(analogRead(A1) * 5.0 / 1023, 2);
+    delay(10);
+  }
+}</code></pre></div>
+            <p class="ai-note">The Arduino makes the test signal on D9 with tone() at 50, 100, or 1000 Hz, turns it on and off every 2 s when BLINK is true, and prints PK and the comparator output to the Serial Plotter.</p>
+          </div>
+        </div>
       </article>
     </div>
   </div>
