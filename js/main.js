@@ -178,6 +178,7 @@
     acdet:'acdet', 'ac-detector':'acdet', acdetector:'acdet', oscilloscope:'acdet',
     bridge:'bridge', 'truss-bridge':'bridge', truss:'bridge',
     sauna:'sauna', lamppa:'sauna',
+    balloon:'balloon', 'balloon-car':'balloon', ballooncar:'balloon',
     arduino:'arduino', circuits:'arduino',
     dash:'dash', dashboard:'dash', finance:'dash', 'finance-dashboard':'dash'
   };
