@@ -839,6 +839,55 @@ void watch(unsigned long ms) {
       <article class="feature in-modal">
         <div class="feature-head"><h3>Lamppa Sauna</h3><span class="eyebrow">Client project · Lamppa Manufacturing · 4-person student team · Fall 2026</span></div>
         <span class="tag-live">Done · Final Design Review, Dec 2026</span>
+        <div class="mtabs" role="tablist" aria-label="Lamppa Sauna sections">
+          <button type="button" role="tab" class="mtab" aria-selected="true" data-pane="sum">Portfolio summary</button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-pane="story">Full story</button>
+        </div>
+        <div class="mpane" data-pane="sum">
+          <div class="pf">
+            <section class="pf-sec">
+              <span class="eyebrow">Objective</span>
+              <p class="pf-big">Give Lamppa Manufacturing a repeatable test that measures how fast its electric sauna stove, which is close to UL approval, heats the room, and find out which everyday conditions slow that heat-up down.</p>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">My role</span>
+              <ul class="pf-list">
+                <li>Planned where the 12 thermocouples go, from the floor to the ceiling, and how they connect to the 3 data loggers (4 sensors each).</li>
+                <li>Wrote the Python analysis (with AI help) that turns the 12 runs into a heat-up time for each sensor, runs the statistics, and makes every table and graph in our report.</li>
+                <li>Worked with my team on the repeatable test procedure and the printable manual and data sheet for Lamppa.</li>
+                <li>Presented the manual, the procedure, the Python notebook, and the results table at the Final Design Review.</li>
+              </ul>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Results &amp; value</span>
+              <div class="numbers">
+                <div class="num"><b>28<small>/40</small></b><span>sensor and setup pairs where repeat runs agreed within 5% (average 4.4%)</span></div>
+                <div class="num"><b>+13<small>min</small></b><span>to heat under the stove with the vent open (p = .004)</span></div>
+                <div class="num"><b>+7.7<small>min</small></b><span>at floor level when a person walks in every 15 min (p = .024)</span></div>
+                <div class="num"><b>~4<small>min</small></b><span>more low bench heat-up for every 1 °C colder outside (R² = 0.67)</span></div>
+              </div>
+              <p><b>Why it matters:</b> the test gives nearly the same answer every time, so Lamppa now has heat-up data it can trust as the stove moves toward UL approval. The results also show Lamppa what to control when it tests: head height heats in about 15 min but the low bench takes about 80, the vent and door traffic slow heating, a towel at the door makes no difference, and the outdoor temperature should be written down with every test. Lamppa received the manual, the data sheet, all 12 runs in Excel, the Python files that rebuild every result, and our report.</p>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Tools &amp; fundamental principles</span>
+              <div class="pf-tools"><div class="pf-tool"><b>K-type thermocouples</b><p>Two metals joined at the tip make a small voltage that grows with temperature (the Seebeck effect). We placed 12 of them from the floor to the ceiling to measure the whole room.</p></div><div class="pf-tool"><b>Data loggers</b><p>3 loggers recorded all 12 sensors once a minute for 3 h 13 min per run at 6 kW, so no one had to write readings down by hand.</p></div><div class="pf-tool"><b>Design of experiments</b><p>Changed one thing at a time against a baseline with the vents taped (vent open, towel at the door, door entries every 15 min) and ran each setup 3 times, so each difference points to one cause.</p></div><div class="pf-tool"><b>Python (pandas, SciPy, Matplotlib) in Google Colab</b><p>Loaded the four Excel workbooks, found each sensor's heat-up time (80% of its lowest peak rise, timed from its own start), and made every table and figure.</p></div><div class="pf-tool"><b>Mean, standard deviation, and CV</b><p>CV is the standard deviation divided by the mean. I used it to check whether repeat runs agree, and a CV under 5% means the test is repeatable.</p></div><div class="pf-tool"><b>Welch t-test</b><p>Compared each setup to the baseline to see whether a difference is bigger than normal run-to-run spread. A p-value under 0.05 means it is very unlikely to be luck.</p></div><div class="pf-tool"><b>Linear regression</b><p>Measured how heat-up time changes with sensor height (about 26 min faster per meter higher) and with outdoor temperature (about 4 min per 1 °C).</p></div><div class="pf-tool"><b>Convection and heat loss</b><p>Hot air is less dense, so it rises and the room heats from the ceiling down. And more heat leaks through the walls when it is colder outside, because a bigger temperature difference drives more heat loss.</p></div><div class="pf-tool"><b>Excel and PowerPoint</b><p>Excel workbooks held the raw logger data, and PowerPoint carried our design reviews with the client.</p></div></div>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Visual</span>
+              <div class="story-figs">
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/img/sauna-sensor-layout-poster.jpg" width="720" height="720" aria-label="Rotating 3D model of the sauna hot room showing the stove, two benches, and sensor locations S1 to S12" style="width:100%;height:auto;display:block;background:#fff"><source src="assets/video/sauna-sensor-layout.webm" type="video/webm"><source src="assets/video/sauna-sensor-layout.mp4" type="video/mp4"></video>
+                  <figcaption><b>System diagram</b>The test setup: 12 sensors (S1 to S12) at the stove, the ceiling, the head and feet positions on both benches, the floor, and outside, all read by 3 data loggers.</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/sauna-low-bench-curves.png" alt="Line graph of how much the low bench warmed in each of the 12 runs, colored by setup; the open-vent runs climb slowest and cross the +19 degree C target last" width="1440" height="768" loading="lazy" style="background:#fff;padding:8px">
+                  <figcaption><b>Result</b>The low bench in all 12 runs: a run counts as heated up where its line crosses the +19 °C target, and the open-vent runs cross last.</figcaption>
+                </figure>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="mpane" data-pane="story" hidden>
         <p class="lede">How long does it take a sauna to get hot? It sounds like a simple question, but when a company needs a number it can stand behind, the answer depends on where you measure, how you define "hot", and whether the same test gives the same answer twice. This is the story of how our 4-person student team built that answer for Lamppa Manufacturing.</p>
         <div class="numbers">
           <div class="num"><b>12</b><span>thermocouples from floor to ceiling, read once a minute</span></div>
@@ -912,6 +961,7 @@ void watch(unsigned long ms) {
           </section>
         </div>
 
+        </div>
         <div class="chiprow"><span class="chip">Thermocouples</span><span class="chip">Data loggers</span><span class="chip">Python (pandas, SciPy, Matplotlib)</span><span class="chip">Google Colab</span><span class="chip">Excel</span><span class="chip">Welch t-test</span><span class="chip">Linear regression</span><span class="chip">PowerPoint</span></div>
         <p class="muted" style="font-size:16px">Ask me about this one. I am happy to walk through the details.</p>
       </article>
@@ -922,6 +972,49 @@ void watch(unsigned long ms) {
       <button class="modal-close" type="button" data-close aria-label="Close">×</button>
       <article class="feature in-modal">
         <div class="feature-head"><h3>Balloon Powered Car</h3><span class="eyebrow">Team project · "Spear-it-away car" · 4-person team</span></div>
+        <div class="mtabs" role="tablist" aria-label="Balloon car sections">
+          <button type="button" role="tab" class="mtab" aria-selected="true" data-pane="sum">Portfolio summary</button>
+          <button type="button" role="tab" class="mtab" aria-selected="false" data-pane="story">Full story</button>
+        </div>
+        <div class="mpane" data-pane="sum">
+          <div class="pf">
+            <section class="pf-sec">
+              <span class="eyebrow">Objective</span>
+              <p class="pf-big">Design and build a low-cost car powered only by the air in a balloon that travels at least 20 ft and tries a new idea.</p>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">My role</span>
+              <ul class="pf-list">
+                <li>With Julian, kept the background documents: our schedule across the 3 work blocks and the record of what we built and tested.</li>
+                <li>Took the initiative to keep the team on schedule so every step was finished in time.</li>
+                <li>Helped build and test the car alongside the team, while Antonio led the 3D printing and Sebastian led the craft work.</li>
+                <li>Presented the opening and the team dynamics part of our final presentation.</li>
+              </ul>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Results &amp; value</span>
+              <div class="numbers">
+                <div class="num"><b>45<small>ft</small></b><span>traveled in our real test, more than twice the 20 ft goal</span></div>
+                <div class="num"><b>$3.24</b><span>total material cost for the whole car</span></div>
+                <div class="num"><b>3</b><span>new ideas: double balloon, skewer forks, counterweight clips</span></div>
+                <div class="num"><b>3<small>/3</small></b><span>objectives met: low cost, something new, and far</span></div>
+              </div>
+              <p><b>Why it matters:</b> the car met every objective with simple, cheap parts, which shows that small design choices, like sealing the exhaust and stacking two balloons, can more than double the result without adding cost. We also learned to plan for the time a build really takes: we underestimated it and used about 1 hour 15 minutes of our own time, but that time is where we learned each other's strengths.</p>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Tools &amp; fundamental principles</span>
+              <div class="pf-tools"><div class="pf-tool"><b>Design wheel</b><p>We followed its steps (define the problem, set objectives, plan, generate ideas, build and test, evaluate) to move from the 20 ft goal to a finished car.</p></div><div class="pf-tool"><b>Newton's third law</b><p>The balloon pushes air backward out of the straw, and the air pushes the car forward with an equal force.</p></div><div class="pf-tool"><b>Pressure</b><p>Stacking one balloon inside another doubles the rubber thickness, so it squeezes the air out with more pressure and more push.</p></div><div class="pf-tool"><b>Sealing with Play-Doh</b><p>We sealed the gap around the straw so all the air leaves through the straw. Air leaking out the side would be push that is lost.</p></div><div class="pf-tool"><b>Balance and center of mass</b><p>The balloon made the car front-heavy, so we added binder clips at the back as a counterweight, and skewer forks hold the balloon up so it doesn't drag.</p></div><div class="pf-tool"><b>Friction and air resistance</b><p>They are what finally stop the car, so we kept it light with as few parts as possible and let the axles turn freely inside straws.</p></div><div class="pf-tool"><b>3D printing</b><p>Our team 3D printed the 4 wheels, which cost about 3 cents each.</p></div><div class="pf-tool"><b>Cost table</b><p>We listed every part with its unit cost and quantity to prove the low-cost goal: $3.24 in total.</p></div><div class="pf-tool"><b>Project management</b><p>We split the work into 3 blocks (plan and prototype, test, improve and present) and tracked our schedule in our documents.</p></div></div>
+            </section>
+            <section class="pf-sec">
+              <span class="eyebrow">Visual</span>
+              <figure>
+                <img src="assets/img/balloon-car-labeled.jpg" alt="Labeled top view of the balloon car: 1 double balloon for more pressure, 2 skewer forks holding the balloon off the floor, 3 Play-Doh seal so all air goes out the straw, 4 counterweight clips at the back, 5 3D printed wheels on skewer axles in straws; arrows show the car moves left while air goes out to the right" width="1700" height="1260" loading="lazy">
+                <figcaption><b>Labeled design</b>Each numbered part ties to an objective: parts 1 and 3 make the car go far, parts 2 and 4 keep it balanced and stop the balloon from dragging, and the simple parts kept the cost at $3.24.</figcaption>
+              </figure>
+            </section>
+          </div>
+        </div>
+        <div class="mpane" data-pane="story" hidden>
         <p class="lede">Our challenge was to build a car that runs on nothing but a balloon and goes at least 20 ft, while keeping it cheap and trying something new. Our team of 4 (Phu Hoang, Sebastian Alvarez, Antonio Franco, and Julian Garcia) kept the design as simple as we could, spent $3.24 on materials, and in our real test the car traveled 45 ft, more than twice the goal.</p>
         <div class="numbers">
           <div class="num"><b>45<small>ft</small></b><span>traveled in our real test, against a 20 ft goal</span></div>
@@ -977,6 +1070,7 @@ void watch(unsigned long ms) {
           </section>
         </div>
 
+        </div>
         <div class="chiprow"><span class="chip">3D printing</span><span class="chip">Design wheel</span><span class="chip">Prototyping</span><span class="chip">Cost table</span><span class="chip">Teamwork</span></div>
         <p class="muted" style="font-size:16px">Ask me about this one. I am happy to walk through the details.</p>
       </article>
