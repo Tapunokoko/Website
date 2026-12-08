@@ -863,44 +863,81 @@ void watch(unsigned long ms) {
       <article class="feature in-modal">
         <div class="feature-head"><h3>Lamppa Sauna</h3><span class="eyebrow">Client project · Lamppa Manufacturing · 4-person student team · Fall 2026</span></div>
         <span class="tag-live">Done · Final Design Review, Dec 2026</span>
-        <p class="lede">Lamppa Manufacturing's electric sauna stove is close to UL approval, and the company needed a test it can trust to measure how fast the stove heats the room. Our 4-person student team designed a repeatable heat-up test: 12 K-type thermocouples on 3 data loggers record the room from floor to ceiling once a minute at 6 kW, and we ran it 12 times in 4 setups. I wrote the Python analysis (with AI help) that turns every run into a heat-up time for each sensor and builds every table and graph in our report.</p>
+        <p class="lede">How long does it take a sauna to get hot? It sounds like a simple question, but when a company needs a number it can stand behind, the answer depends on where you measure, how you define "hot", and whether the same test gives the same answer twice. This is the story of how our 4-person student team built that answer for Lamppa Manufacturing.</p>
         <div class="numbers">
-          <div class="num"><b>12</b><span>runs in 4 setups: baseline, vent open, towel at the door, and door entries every 15 min</span></div>
-          <div class="num"><b>28<small>/40</small></b><span>sensor and setup pairs where repeat runs agreed within 5% (average 4.4%)</span></div>
+          <div class="num"><b>12</b><span>thermocouples from floor to ceiling, read once a minute</span></div>
+          <div class="num"><b>12</b><span>test runs in 4 setups, 3 runs each</span></div>
+          <div class="num"><b>28<small>/40</small></b><span>sensor and setup pairs where repeat runs agreed within 5%</span></div>
           <div class="num"><b>+13<small>min</small></b><span>to heat under the stove with the vent open (p = .004)</span></div>
-          <div class="num"><b>~4<small>min</small></b><span>more low bench heat-up for every 1 °C colder outside</span></div>
         </div>
-        <div class="split">
-          <figure>
+
+        <div class="story">
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">1</span><div><span class="eyebrow">The problem</span><h4>Listening changed the whole project</h4></div></div>
+            <p>We walked into our first meeting planning an airflow and heat transfer study of the stove. But when we sat down with Lamppa's owner and lead engineer, we learned the stove was already close to UL approval and nobody wanted a redesign. What they really needed was temperature data they could trust, so we went back and rebuilt our problem statement, objectives, and test plan around one goal: a heat-up test anyone at Lamppa could repeat.</p>
+            <div class="principle"><b>The idea behind it</b><p>A good engineering problem starts with what the client needs, not with what the team planned to do. Changing scope early meant everything we built after that was something Lamppa could actually use.</p></div>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">2</span><div><span class="eyebrow">The plan</span><h4>Change one thing at a time</h4></div></div>
+            <p>A sauna in real use is messy: people open the vent, hang a towel at the door, and walk in and out. So we picked those everyday changes and tested them one at a time against a clean baseline with the vents taped shut. That gave us 4 setups (baseline, vent open, towel at the door, and a person entering every 15 min), run 3 times each with the stove at 6 kW for 3 h 13 min per run.</p>
+            <div class="principle"><b>The idea behind it</b><p>If you change two things at once, you can't tell which one caused the difference. Changing one variable at a time, and repeating each setup, is what lets the data point to a cause.</p></div>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">3</span><div><span class="eyebrow">Measuring</span><h4>Twelve sensors, floor to ceiling</h4></div></div>
+            <p>I set the layout of 12 K-type thermocouples: at the stove, at the ceiling, at head and feet height on both benches, on the floor, and one outside the room. They plug into 3 data loggers, 4 each, which record every sensor once a minute. Our team also wrote a printable manual and data sheet so Lamppa can set it up the same way every time.</p>
+            <div class="principle"><b>The idea behind it</b><p>A thermocouple is two different metals joined at the tip, and the joint makes a tiny voltage that grows as it gets hotter. The logger reads that voltage and turns it into a temperature. K-type thermocouples handle high heat well, which suits a sauna.</p></div>
+            <div class="story-figs">
+              <figure>
             <video autoplay muted loop playsinline preload="metadata" poster="assets/img/sauna-sensor-layout-poster.jpg" width="720" height="720" aria-label="Rotating 3D model of the sauna hot room showing the stove, two benches, and sensor locations S1 to S12" style="width:100%;height:auto;display:block;background:#fff;border-radius:inherit"><source src="assets/video/sauna-sensor-layout.webm" type="video/webm"><source src="assets/video/sauna-sensor-layout.mp4" type="video/mp4"></video>
             <figcaption><b>Fig. 8</b>Where the 12 sensors sit, turning so you can see every spot: at the stove, the ceiling, the head and feet positions on both benches, the floor, and outside.</figcaption>
           </figure>
-          <div style="display:grid;gap:26px">
-            <div class="findings">
-              <div class="find"><span class="v">Scope</span><p>We started out planning an airflow study, but after meeting Lamppa's owner and lead engineer, we learned what they need is trustworthy temperature data, so we rebuilt the problem, objectives, and test plan around a heat-up test.</p></div>
-              <div class="find"><span class="v">Target</span><p>No sensor at seating height ever reached the planned 90 °C, so a sensor counts as heated up at 80% of its lowest peak rise, timed from its own starting reading. That removed the effect of different starting temperatures.</p></div>
-              <div class="find"><span class="v">Python</span><p>My notebook loads the four Excel workbooks, checks every run, finds each heat-up time, and runs the statistics: mean, standard deviation, and CV for repeatability, Welch t-tests against the baseline, and linear regression against sensor height and outdoor temperature.</p></div>
-              <div class="find"><span class="v">Results</span><p>Head height heats up in about 15 min but the low bench takes about 80. The open vent and door entries slowed heating at floor level, colder days made every heat-up longer, and a towel at the door made no measurable difference.</p></div>
+              <div class="story-col">
+              <figure><img src="assets/img/sauna-room.jpg" alt="Inside the cedar sauna hot room, with thermocouple wires hanging from the ceiling and taped to both benches, and the stove in the lower left" width="1200" height="901" loading="lazy"><figcaption><b>Fig. 9</b>The hot room wired up for a test: thermocouple leads hang from the ceiling and are taped to both benches, with the stove in the lower left.</figcaption></figure>
+              <figure><img src="assets/img/sauna-data-loggers.jpg" alt="Two red handheld thermocouple data loggers with blue thermocouple leads plugged in" width="900" height="1200" loading="lazy"><figcaption><b>Fig. 10</b>Two of the three data loggers, each reading four thermocouples at once.</figcaption></figure>
+              </div>
             </div>
-            <blockquote class="quote">Where a person sits matters most, and the outdoor temperature should be recorded with every test.<span>What it means for Lamppa</span></blockquote>
-          </div>
-        </div>
-        <figure>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">4</span><div><span class="eyebrow">A surprise</span><h4>Deciding what "heated up" means</h4></div></div>
+            <p>We planned to time how long each seat took to reach 90 °C, but no sensor at seating height ever got there. The low bench only peaked at 34 to 47 °C while head height reached 74 to 83 °C. So instead of a fixed temperature, a sensor counts as heated up once it has risen 80% of its lowest peak rise, timed from its own starting reading. For the low bench, that works out to a +19 °C target.</p>
+            <div class="principle"><b>The idea behind it</b><p>Measuring the rise from each sensor's own start, instead of a fixed temperature, removes the effect of a room that starts out warmer or colder on a given day. Every run is judged by the same rule.</p></div>
+            <figure>
           <img src="assets/img/sauna-low-bench-curves.png" alt="Line graph of how much the low bench warmed in each of the 12 runs, colored by setup; the open-vent runs climb slowest and cross the +19 degree C target last" width="1440" height="768" loading="lazy" style="background:#fff;padding:8px">
-          <figcaption><b>Fig. 9</b>The low bench in all 12 runs: a run is heated up where its line crosses the +19 °C target, and the open-vent runs cross last.</figcaption>
+          <figcaption><b>Fig. 11</b>The low bench in all 12 runs: a run is heated up where its line crosses the +19 °C target, and the open-vent runs cross last.</figcaption>
         </figure>
-        <div class="sauna-grid">
-          <figure class="tall"><img src="assets/img/sauna-data-loggers.jpg" alt="Two red handheld thermocouple data loggers with blue thermocouple leads plugged in" width="900" height="1200" loading="lazy"><figcaption><b>Fig. 10</b>Two of the three data loggers, each reading four thermocouples at once.</figcaption></figure>
-          <figure><img src="assets/img/sauna-height-regression.png" alt="Scatter plot of time to a 19 degree C rise against sensor height, with a fitted line; higher sensors heat up sooner" width="1280" height="704" loading="lazy" style="background:#fff;padding:8px"><figcaption><b>Fig. 11</b>Higher sensors heat up sooner: about 26 min faster per meter, though the points curve rather than follow a straight line.</figcaption></figure>
-          <figure><img src="assets/img/sauna-room.jpg" alt="Inside the cedar sauna hot room, with thermocouple wires hanging from the ceiling and taped to both benches, and the stove in the lower left" width="1200" height="901" loading="lazy"><figcaption><b>Fig. 12</b>The hot room wired up for a test: thermocouple leads hang from the ceiling and are taped to both benches, with the stove in the lower left.</figcaption></figure>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">5</span><div><span class="eyebrow">The analysis</span><h4>Can we trust the test?</h4></div></div>
+            <p>With 12 runs of minute-by-minute data, doing it by hand wasn't an option, so I wrote a Python analysis (with AI help) in a Google Colab notebook. It loads the four Excel workbooks, checks every run, finds each sensor's heat-up time, and builds every table and graph in our report. The first question was whether the test is repeatable, and it is: repeat runs agreed within 5% in 28 of 40 sensor and setup pairs, with an average of 4.4%.</p>
+            <div class="principle"><b>The idea behind it</b><p>The coefficient of variation (CV) is the standard deviation divided by the mean. It tells you how much repeat runs spread out compared to their size, so a CV under 5% means running the test again gives nearly the same answer.</p></div>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">6</span><div><span class="eyebrow">The results</span><h4>Which changes really mattered</h4></div></div>
+            <p>Next we compared each setup to the baseline. The open vent added 13 min to heat under the stove (p = .004), and a person walking in every 15 min added 7.7 min at floor level (p = .024). The towel at the door made no measurable difference.</p>
+            <div class="principle"><b>The idea behind it</b><p>A Welch t-test asks whether the gap between two groups is bigger than the normal run-to-run spread. A p-value under 0.05 means the gap is very unlikely to be luck. Physically, an open vent or door swaps hot air for cooler air from outside the room, so the stove has to heat that air all over again.</p></div>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">7</span><div><span class="eyebrow">The bigger picture</span><h4>Height and the weather</h4></div></div>
+            <p>Two things mattered even more than the setups. Head height heats up in about 15 min, but the low bench takes about 80, which is about 26 min faster for every meter higher. And colder days made heat-up slower: about 4 min more at the low bench for every 1 °C colder outside (R² = 0.67).</p>
+            <div class="principle"><b>The idea behind it</b><p>Hot air is less dense, so it rises and the room fills with heat from the ceiling down. And heat leaks out through the walls faster when the outside is colder, because a bigger temperature difference drives more heat loss. Linear regression puts a number on both effects.</p></div>
+            <figure><img src="assets/img/sauna-height-regression.png" alt="Scatter plot of time to a 19 degree C rise against sensor height, with a fitted line; higher sensors heat up sooner" width="1280" height="704" loading="lazy" style="background:#fff;padding:8px"><figcaption><b>Fig. 12</b>Higher sensors heat up sooner: about 26 min faster per meter, though the points curve rather than follow a straight line.</figcaption></figure>
+          </section>
+
+          <section class="chapter">
+            <div class="ch-head"><span class="ch-num">8</span><div><span class="eyebrow">The handoff</span><h4>What Lamppa got</h4></div></div>
+            <p>At the Final Design Review, I presented the manual, the procedure, the Python notebook, and a table of how many minutes each change adds. Lamppa got the printable test manual and data sheet, the four Excel workbooks with all 12 runs, the notebook and Python file that rebuild every result, and our full report. We recommended running at least 5 tests per setup, calibrating each sensor first, recording outdoor conditions, and repeating the test at 9 kW.</p>
+            <blockquote class="quote">Where a person sits matters most, and the outdoor temperature should be recorded with every test.<span>What it means for Lamppa</span></blockquote>
+          </section>
         </div>
-        <div class="rep-block" style="margin-top:8px">
-          <span class="eyebrow">What Lamppa got</span>
-          <p>A printable test manual with a data sheet, the four Excel workbooks with all 12 runs, the Colab notebook and Python file that rebuild every result, and our full report. We recommended running at least 5 tests per setup, calibrating each sensor first, recording outdoor conditions, and repeating the tests at 9 kW.</p>
-        </div>
+
         <div class="chiprow"><span class="chip">Thermocouples</span><span class="chip">Data loggers</span><span class="chip">Python (pandas, SciPy, Matplotlib)</span><span class="chip">Google Colab</span><span class="chip">Excel</span><span class="chip">Welch t-test</span><span class="chip">Linear regression</span><span class="chip">PowerPoint</span></div>
         <p class="muted" style="font-size:16px">Ask me about this one. I am happy to walk through the details.</p>
-
       </article>
     </div>
   </div>

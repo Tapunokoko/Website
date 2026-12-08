@@ -442,3 +442,22 @@ button.poster{border:0;padding:0;font:inherit;text-align:left;cursor:pointer;wid
 
 /* Code viewer link button */
 a.xbtn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* Lamppa story chapters */
+.story{display:grid;gap:0;margin:34px 0 26px;position:relative}
+.story::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(#22c55e,rgba(34,197,94,.12))}
+.chapter{position:relative;padding:0 0 38px 64px;display:grid;gap:16px;min-width:0}
+.chapter:last-child{padding-bottom:6px}
+.ch-head{display:flex;align-items:center;gap:16px;margin-left:-64px}
+.ch-num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#06140b;font-weight:800;font-size:18px;box-shadow:0 0 0 6px rgba(34,197,94,.15);position:relative;z-index:1}
+.ch-head h4{margin:2px 0 0;font-size:clamp(20px,2.2vw,26px);line-height:1.25}
+.chapter > p{margin:0;font-size:17px;line-height:1.75;max-width:72ch}
+.principle{border-radius:20px;padding:16px 20px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3)}
+.principle b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4ade80;margin-bottom:6px}
+.principle p{margin:0;line-height:1.7;max-width:72ch}
+.chapter figure{margin:0;min-width:0}
+.chapter figure img,.chapter figure video{border-radius:20px}
+.story-figs{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.story-col{display:grid;gap:18px}
+.story-col figure:last-child img{max-height:340px;width:100%;object-fit:cover}
+@media (max-width:760px){.story::before{left:17px}.chapter{padding-left:0}.ch-head{margin-left:0}.ch-num{width:36px;height:36px;font-size:16px}.story-figs{grid-template-columns:1fr}.story::before{display:none}}
