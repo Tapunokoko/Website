@@ -477,3 +477,7 @@ a.xbtn{text-decoration:none;display:inline-flex;align-items:center}
 .pf figure{margin:0}
 .pf figure img,.pf figure video{border-radius:18px;width:100%;height:auto;display:block}
 .pf .numbers{margin:0}
+
+.pf-charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pf-charts figure img{border-radius:16px}
+@media (max-width:760px){.pf-charts{grid-template-columns:1fr}}
