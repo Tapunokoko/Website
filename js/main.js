@@ -179,7 +179,6 @@
     bridge:'bridge', 'truss-bridge':'bridge', truss:'bridge',
     sauna:'sauna', lamppa:'sauna',
     balloon:'balloon', 'balloon-car':'balloon', ballooncar:'balloon',
-    arduino:'arduino', circuits:'arduino',
     dash:'dash', dashboard:'dash', finance:'dash', 'finance-dashboard':'dash'
   };
   function setHash(h){ try{ history.replaceState(null,'','#'+h); }catch(_){} }
@@ -194,9 +193,4 @@
   openFromHash();
   window.addEventListener('hashchange',openFromHash);
 
-  /* arduino video: plays only when asked, once, with sound */
-  (function(){ var v=document.getElementById('ardVid'), b=document.getElementById('ardPlay'); if(!v||!b) return;
-    b.addEventListener('click',function(){ v.muted=false; v.controls=true; v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); b.hidden=true; });
-    v.addEventListener('ended',function(){ b.hidden=false; b.querySelector('span').textContent='Play again'; v.controls=false; });
-  })();
 })();
